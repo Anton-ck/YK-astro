@@ -5,14 +5,14 @@ import Layout from '../../layouts/Layout.astro';
 import { withBase } from '../../lib/paths';
 import { getAlbum, getAlbums } from '../../lib/portfolio';
 
-export function getStaticPaths() {
-  return getAlbums().map((album) => ({
+export async function getStaticPaths() {
+  return (await getAlbums()).map((album) => ({
     params: { slug: album.slug },
   }));
 }
 
 const { slug } = Astro.params;
-const album = getAlbum(slug ?? '');
+const album = await getAlbum(slug ?? '');
 
 if (!album) {
   throw new Error(`Unknown album: ${slug}`);
