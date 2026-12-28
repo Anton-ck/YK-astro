@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import { withBase } from '../lib/paths';
 import { getAlbums } from '../lib/portfolio';
 
-const albums = getAlbums();
+const albums = await getAlbums();
 ---
 
 <section
