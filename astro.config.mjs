@@ -7,6 +7,14 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  image: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'photo.photokovalenko.site',
+      },
+    ],
+  },
   // site: 'https://Anton-ck.github.io',
   // base: 'YK-astro',
 });

@@ -25,6 +25,7 @@ const albums = getAlbums();
               <div class="overflow-hidden rounded-xl">
                 <Image
                   src={album.cover}
+                  inferSize
                   alt={album.title}
                   widths={[400, 640, 960]}
                   sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"

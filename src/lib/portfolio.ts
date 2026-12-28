@@ -1,47 +1,37 @@
 import albumsMeta from '../content/portfolio.json';
-import type { ImageMetadata } from 'astro';
 
-const images = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/portfolio/*/*.{webp,jpg,jpeg,png}',
-  { eager: true },
-);
+const R2_PHOTOS_URL = 'https://photo.photokovalenko.site/portfolio';
 
 export type AlbumMeta = (typeof albumsMeta)[number];
 
 export type AlbumPhoto = {
-  src: ImageMetadata;
+  src: string;
   filename: string;
 };
 
 export type Album = AlbumMeta & {
-  cover: ImageMetadata;
+  cover: string;
   photos: AlbumPhoto[];
 };
 
 function photosForSlug(slug: string): AlbumPhoto[] {
-  return Object.entries(images)
-    .filter(([path]) => path.includes(`/portfolio/${slug}/`))
-    .map(([path, mod]) => ({
-      src: mod.default,
-      filename: path.split('/').pop() ?? '',
-    }))
-    .sort((a, b) =>
-      a.filename.localeCompare(b.filename, undefined, { numeric: true }),
-    );
+  if (slug === 'children') {
+    return Array.from({ length: 9 }, (_, index) => {
+      const filename = `${String(index + 2).padStart(2, '0')}.webp`;
+      return {
+        src: `${R2_PHOTOS_URL}/${slug}/${filename}`,
+        filename,
+      };
+    });
+  }
+
+  return [];
 }
 
 export function getAlbums(): Album[] {
   return albumsMeta.map((meta) => {
     const photos = photosForSlug(meta.slug);
-    const cover =
-      photos.find((photo) => photo.filename.toLowerCase().startsWith('cover.'))
-        ?.src ?? photos[0]?.src;
-
-    if (!cover) {
-      throw new Error(
-        `Album "${meta.slug}" has no images in src/assets/portfolio/${meta.slug}/`,
-      );
-    }
+    const cover = `${R2_PHOTOS_URL}/${meta.slug}/cover.webp`;
 
     return { ...meta, cover, photos };
   });
