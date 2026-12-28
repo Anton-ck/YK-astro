@@ -49,6 +49,7 @@ if (!album) {
             const optimizedImage = await getImage({
               src: photo.src,
               width: 1920,
+              inferSize: true,
             });
             return (
               <li class="overflow-hidden rounded-xl">
@@ -60,6 +61,7 @@ if (!album) {
                 >
                   <Image
                     src={photo.src}
+                    inferSize
                     alt={album.title}
                     widths={[400, 640, 960, 1280]}
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
